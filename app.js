@@ -1,262 +1,235 @@
-const products = [
-  {
-    id: 1,
-    name: "Napa",
-    generic: "Paracetamol · 500 mg",
-    vendor: "Lazz Pharma",
-    price: 12,
-    rx: false,
-  },
-  {
-    id: 2,
-    name: "Napa Extra",
-    generic: "Paracetamol + Caffeine · 500/65 mg",
-    vendor: "Tamanna Pharmacy",
-    price: 25,
-    rx: false,
-  },
-  {
-    id: 3,
-    name: "Seclo",
-    generic: "Omeprazole · 20 mg",
-    vendor: "Lazz Pharma",
-    price: 60,
-    rx: false,
-  },
-  {
-    id: 4,
-    name: "Sergel",
-    generic: "Esomeprazole · 20 mg",
-    vendor: "Gulshan Health Care",
-    price: 70,
-    rx: false,
-  },
-  {
-    id: 5,
-    name: "Fexo",
-    generic: "Fexofenadine · 120 mg",
-    vendor: "Banani Pharma Point",
-    price: 90,
-    rx: false,
-  },
-  {
-    id: 6,
-    name: "Ceevit",
-    generic: "Vitamin C · 250 mg",
-    vendor: "Tamanna Pharmacy",
-    price: 45,
-    rx: false,
-  },
-  {
-    id: 7,
-    name: "Comet",
-    generic: "Metformin · 500 mg",
-    vendor: "Uttara Medicine Corner",
-    price: 50,
-    rx: true,
-  },
-  {
-    id: 8,
-    name: "Orsaline-N",
-    generic: "Oral Rehydration Salt · Sachet",
-    vendor: "Lazz Pharma",
-    price: 6,
-    rx: false,
-  },
-];
+// CarryKori — interactions (no libraries needed)
+(function () {
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
-const STORAGE_KEY = "carrykori_cart";
-let cart = loadCart();
-
-const grid = document.getElementById("medicine-grid");
-const noResult = document.getElementById("no-result");
-const searchForm = document.getElementById("search-form");
-const searchInput = document.getElementById("search-input");
-const seeAll = document.getElementById("see-all");
-const areaSelect = document.getElementById("area-select");
-const cartCount = document.getElementById("cart-count");
-const cartItemsEl = document.getElementById("cart-items");
-const cartTotal = document.getElementById("cart-total");
-const rxNote = document.getElementById("rx-note");
-const drawer = document.getElementById("cart-drawer");
-const overlay = document.getElementById("overlay");
-const checkoutBtn = document.getElementById("checkout-btn");
-
-/* ---------- Cart storage ---------- */
-function loadCart() {
-  try {
-    return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
-  } catch (e) {
-    return [];
-  }
-}
-
-function saveCart() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
-  } catch (e) {}
-}
-
-/* ---------- Render medicines ---------- */
-function renderProducts(list) {
-  grid.innerHTML = list
-    .map(
-      (p) => `
-    <article class="medicine-card">
-      <div class="med-img"><svg class="icon"><use href="#i-pill"/></svg></div>
-      <div class="med-top">
-        <h3 class="med-name">${p.name}</h3>
-        ${p.rx ? '<span class="rx-badge">Rx</span>' : ""}
-      </div>
-      <p class="med-generic">${p.generic}</p>
-      <p class="med-vendor">${p.vendor}</p>
-      <div class="med-bottom">
-        <span class="med-price"><small>৳</small>${p.price}</span>
-        <button class="btn-add" data-id="${p.id}">Add to cart</button>
-      </div>
-    </article>`,
-    )
-    .join("");
-  noResult.hidden = list.length > 0;
-}
-
-/* ---------- Cart logic ---------- */
-function addToCart(id) {
-  const item = cart.find((c) => c.id === id);
-  if (item) {
-    item.qty += 1;
-  } else {
-    cart.push({ id: id, qty: 1 });
-  }
-  saveCart();
-  renderCart();
-}
-
-function changeQty(id, delta) {
-  const item = cart.find((c) => c.id === id);
-  if (!item) return;
-  item.qty += delta;
-  if (item.qty <= 0) {
-    cart = cart.filter((c) => c.id !== id);
-  }
-  saveCart();
-  renderCart();
-}
-
-function renderCart() {
-  const totalQty = cart.reduce((sum, c) => sum + c.qty, 0);
-  cartCount.textContent = totalQty;
-  cartCount.classList.toggle("show", totalQty > 0);
-
-  if (cart.length === 0) {
-    cartItemsEl.innerHTML = '<p class="cart-empty">Your cart is empty.</p>';
-    cartTotal.textContent = "৳0";
-    rxNote.hidden = true;
-    checkoutBtn.disabled = true;
-    return;
-  }
-
-  let total = 0;
-  let hasRx = false;
-
-  cartItemsEl.innerHTML = cart
-    .map((c) => {
-      const p = products.find((x) => x.id === c.id);
-      total += p.price * c.qty;
-      if (p.rx) hasRx = true;
-      return `
-      <div class="cart-item">
-        <div class="cart-item-icon"><svg class="icon icon-lg"><use href="#i-pill"/></svg></div>
-        <div class="cart-item-info">
-          <h4>${p.name}</h4>
-          <span>৳${p.price} × ${c.qty} = ৳${p.price * c.qty}</span>
-        </div>
-        <div class="qty">
-          <button data-action="minus" data-id="${p.id}" aria-label="Decrease">−</button>
-          <span>${c.qty}</span>
-          <button data-action="plus" data-id="${p.id}" aria-label="Increase">+</button>
-        </div>
-      </div>`;
-    })
-    .join("");
-
-  cartTotal.textContent = "৳" + total;
-  rxNote.hidden = !hasRx;
-  checkoutBtn.disabled = false;
-}
-
-/* ---------- Drawer open/close ---------- */
-function openCart() {
-  drawer.classList.add("open");
-  overlay.classList.add("show");
-}
-
-function closeCart() {
-  drawer.classList.remove("open");
-  overlay.classList.remove("show");
-}
-
-/* ---------- Events ---------- */
-grid.addEventListener("click", (e) => {
-  const btn = e.target.closest(".btn-add");
-  if (!btn) return;
-  addToCart(Number(btn.dataset.id));
-  btn.textContent = "Added ✓";
-  setTimeout(() => (btn.textContent = "Add to cart"), 900);
-});
-
-cartItemsEl.addEventListener("click", (e) => {
-  const btn = e.target.closest("button[data-action]");
-  if (!btn) return;
-  const id = Number(btn.dataset.id);
-  changeQty(id, btn.dataset.action === "plus" ? 1 : -1);
-});
-
-document.getElementById("cart-open").addEventListener("click", openCart);
-document.getElementById("cart-close").addEventListener("click", closeCart);
-overlay.addEventListener("click", closeCart);
-
-checkoutBtn.addEventListener("click", () => {
-  alert("Order placed! Your medicine will arrive in 30 minutes.");
-  cart = [];
-  saveCart();
-  renderCart();
-  closeCart();
-});
-
-/* Search */
-function filterProducts() {
-  const q = searchInput.value.trim().toLowerCase();
-  const result = products.filter(
-    (p) =>
-      p.name.toLowerCase().includes(q) || p.generic.toLowerCase().includes(q),
+  /* 1. Insert the scooter rider SVG everywhere it is needed */
+  const tpl = $("#riderTpl");
+  $$("[data-rider]").forEach((slot) =>
+    slot.appendChild(tpl.content.cloneNode(true)),
   );
-  renderProducts(result);
-}
 
-searchForm.addEventListener("submit", (e) => {
-  e.preventDefault();
-  filterProducts();
-  document.getElementById("popular").scrollIntoView({ behavior: "smooth" });
-});
+  /* 2. Splash intro -> reveal site */
+  const splash = $("#splash");
+  document.body.classList.add("no-scroll");
+  window.addEventListener("load", () => {
+    setTimeout(() => {
+      splash.classList.add("is-done");
+      document.body.classList.remove("no-scroll");
+      revealNow();
+    }, 2300);
+  });
 
-searchInput.addEventListener("input", filterProducts);
+  /* 3. Nav: sticky shadow + mobile menu */
+  const nav = $("#nav"),
+    burger = $("#burger"),
+    links = $("#navLinks");
+  const onScroll = () => nav.classList.toggle("is-stuck", window.scrollY > 12);
+  window.addEventListener("scroll", onScroll, { passive: true });
+  onScroll();
+  burger.addEventListener("click", () => {
+    const open = links.classList.toggle("is-open");
+    burger.classList.toggle("is-open", open);
+    burger.setAttribute("aria-expanded", open);
+  });
+  links.addEventListener("click", (e) => {
+    if (e.target.tagName === "A") {
+      links.classList.remove("is-open");
+      burger.classList.remove("is-open");
+    }
+  });
 
-seeAll.addEventListener("click", (e) => {
-  e.preventDefault();
-  searchInput.value = "";
-  renderProducts(products);
-});
+  /* 4. Reveal on scroll */
+  const items = $$(".reveal");
+  const io =
+    "IntersectionObserver" in window
+      ? new IntersectionObserver(
+          (entries) =>
+            entries.forEach((en) => {
+              if (en.isIntersecting) {
+                en.target.classList.add("is-in");
+                io.unobserve(en.target);
+              }
+            }),
+          { threshold: 0.12 },
+        )
+      : null;
+  items.forEach((el) => (io ? io.observe(el) : el.classList.add("is-in")));
+  function revealNow() {
+    items.forEach((el) => {
+      if (el.getBoundingClientRect().top < innerHeight)
+        el.classList.add("is-in");
+    });
+  }
 
-/* Area select */
-areaSelect.addEventListener("change", () => {
-  const area = areaSelect.value;
-  document.getElementById("hero-area-text").textContent =
-    "30 min delivery in " + area;
-  document.getElementById("pharmacy-title").textContent =
-    "Nearby Pharmacies in " + area;
-});
+  /* 5. Toast */
+  const toast = $("#toast");
+  let toastTimer;
+  function showToast(msg) {
+    toast.textContent = msg;
+    toast.classList.add("is-show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("is-show"), 2800);
+  }
 
-/* ---------- Init ---------- */
-renderProducts(products);
-renderCart();
+  /* 6. Shop: category filter + search */
+  const cards = $$("#productGrid .card"),
+    chips = $$(".chip"),
+    emptyMsg = $("#emptyMsg");
+  let activeCat = "all",
+    query = "";
+  function applyFilter() {
+    let shown = 0;
+    cards.forEach((c) => {
+      const ok =
+        (activeCat === "all" || c.dataset.cat === activeCat) &&
+        c.dataset.name.toLowerCase().includes(query);
+      c.classList.toggle("is-hidden", !ok);
+      if (ok) shown++;
+    });
+    emptyMsg.hidden = shown > 0;
+  }
+  chips.forEach((chip) =>
+    chip.addEventListener("click", () => {
+      chips.forEach((c) => c.classList.remove("is-active"));
+      chip.classList.add("is-active");
+      activeCat = chip.dataset.cat;
+      applyFilter();
+    }),
+  );
+  $("#searchForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    query = $("#searchInput").value.trim().toLowerCase();
+    activeCat = "all";
+    chips.forEach((c) =>
+      c.classList.toggle("is-active", c.dataset.cat === "all"),
+    );
+    applyFilter();
+    $("#shop").scrollIntoView({ behavior: "smooth" });
+  });
+
+  /* 7. Cart (saved in this browser) */
+  const drawer = $("#drawer"),
+    overlay = $("#overlay"),
+    list = $("#cartList");
+  let cart = [];
+  try {
+    cart = JSON.parse(localStorage.getItem("ck_cart")) || [];
+  } catch (e) {
+    cart = [];
+  }
+  const taka = (n) => "৳ " + n.toLocaleString("en-US");
+  function saveCart() {
+    try {
+      localStorage.setItem("ck_cart", JSON.stringify(cart));
+    } catch (e) {}
+  }
+  function renderCart() {
+    const count = cart.reduce((s, i) => s + i.qty, 0);
+    const total = cart.reduce((s, i) => s + i.qty * i.price, 0);
+    const badge = $("#cartCount");
+    badge.textContent = count;
+    badge.classList.remove("bump");
+    void badge.offsetWidth;
+    badge.classList.add("bump");
+    $("#cartTotal").textContent = taka(total);
+    $("#cartEmpty").hidden = cart.length > 0;
+    list.innerHTML = cart
+      .map(
+        (i, idx) => `
+      <li><span>${i.name}<small>${taka(i.price)} each</small></span>
+        <span class="qty"><button data-dec="${idx}" aria-label="Less">−</button>${i.qty}<button data-inc="${idx}" aria-label="More">+</button></span></li>`,
+      )
+      .join("");
+    saveCart();
+  }
+  function setDrawer(open) {
+    drawer.classList.toggle("is-open", open);
+    overlay.classList.toggle("is-open", open);
+  }
+  $("#cartOpen").addEventListener("click", () => setDrawer(true));
+  $("#cartClose").addEventListener("click", () => setDrawer(false));
+  overlay.addEventListener("click", () => setDrawer(false));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") setDrawer(false);
+  });
+
+  $("#productGrid").addEventListener("click", (e) => {
+    const btn = e.target.closest("[data-add]");
+    if (!btn) return;
+    const card = btn.closest(".card");
+    const price = parseInt(
+      card.querySelector("strong").textContent.replace(/\D/g, ""),
+      10,
+    );
+    const name = card.dataset.name;
+    const found = cart.find((i) => i.name === name);
+    found ? found.qty++ : cart.push({ name, price, qty: 1 });
+    renderCart();
+    showToast(name + " added to cart");
+  });
+  list.addEventListener("click", (e) => {
+    const inc = e.target.dataset.inc,
+      dec = e.target.dataset.dec;
+    if (inc !== undefined) cart[inc].qty++;
+    if (dec !== undefined && --cart[dec].qty <= 0) cart.splice(dec, 1);
+    renderCart();
+  });
+  $("#checkout").addEventListener("click", () => {
+    if (!cart.length) return showToast("Add some medicine first");
+    // TODO: connect to your backend / payment here
+    cart = [];
+    renderCart();
+    setDrawer(false);
+    showToast("Order placed! Your rider will be on the way (demo).");
+  });
+  renderCart();
+
+  /* 8. Forms (demo — connect to a backend later) */
+  $("#rxFile").addEventListener("change", (e) => {
+    $("#rxName").textContent = e.target.files[0]
+      ? e.target.files[0].name
+      : "Tap to upload prescription";
+  });
+  $("#rxForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    e.target.reset();
+    $("#rxName").textContent = "Tap to upload prescription";
+    showToast("Prescription sent! A pharmacist will check it.");
+  });
+  $("#pharmacyForm").addEventListener("submit", (e) => {
+    e.preventDefault();
+    e.target.reset();
+    showToast("Thanks! We will contact you to verify your pharmacy.");
+  });
+
+  /* 9. Hero ETA countdown (demo loop) */
+  const etaMin = $("#etaMin"),
+    etaBar = $("#etaBar");
+  let eta = 30;
+  setInterval(() => {
+    eta = eta <= 1 ? 30 : eta - 1;
+    etaMin.textContent = eta;
+    etaBar.style.width = ((30 - eta) / 30) * 100 + "%";
+  }, 1500);
+
+  /* 10. Tracking demo loop */
+  const steps = $$("#trackSteps li"),
+    fill = $("#trackFill"),
+    rider = $("#trackRider");
+  let s = 0;
+  function trackTo(i) {
+    steps.forEach((el, idx) => el.classList.toggle("is-on", idx <= i));
+    const pct = (i / (steps.length - 1)) * 100;
+    fill.style.width = pct + "%";
+    rider.style.left = pct + "%";
+  }
+  trackTo(0);
+  setInterval(() => {
+    s = (s + 1) % steps.length;
+    trackTo(s);
+  }, 2600);
+
+  /* 11. Footer year */
+  $("#year").textContent = new Date().getFullYear();
+})();

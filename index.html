@@ -5,214 +5,450 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Document</title>
-    <link rel="stylesheet" href="./styel.css">
     <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./styel.css">
 </head>
 
 <body>
-    <!-- Icons -->
-    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-        <symbol id="i-pill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="m10.5 20.5 10-10a4.95 4.95 0 1 0-7-7l-10 10a4.95 4.95 0 1 0 7 7Z" />
-            <path d="m8.5 8.5 7 7" />
-        </symbol>
-        <symbol id="i-store" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7" />
-            <path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8" />
-            <path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4" />
-            <path d="M2 7h20" />
-            <path
-                d="M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7" />
-        </symbol>
-        <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
-            <path d="m17 8-5-5-5 5" />
-            <path d="M12 3v12" />
-        </symbol>
-        <symbol id="i-bike" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="18.5" cy="17.5" r="3.5" />
-            <circle cx="5.5" cy="17.5" r="3.5" />
-            <circle cx="15" cy="5" r="1" />
-            <path d="M12 17.5V14l-3-3 4-3 2 3h2" />
-        </symbol>
-        <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="12" cy="12" r="10" />
-            <polyline points="12 6 12 12 16 14" />
-        </symbol>
-        <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="11" cy="11" r="8" />
-            <path d="m21 21-4.3-4.3" />
-        </symbol>
-        <symbol id="i-cart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <circle cx="8" cy="21" r="1" />
-            <circle cx="19" cy="21" r="1" />
-            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
-        </symbol>
-        <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-        </symbol>
-    </svg>
+    <!--
+  CarryKori — paste this inside <body> of your index.html (no boilerplate here).
+  In your <head> add:
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+  Before </body> add:  <script src="script.js"></script>
+  Keep logo.png in the same folder.
+  NOTE: products, prices, phone and email below are SAMPLE placeholders — replace with real data.
+-->
 
-    <!-- Header -->
-    <header class="site-header">
-        <div class="container header-inner">
-            <div class="header-left">
-                <a href="#" class="brand-logo" aria-label="CarryKori">
-                    <span class="brand-carry">Carry</span><span class="brand-kor">Kor</span><span class="brand-i"><span
-                            class="brand-dot"></span></span>
-                </a>
-                <span class="pill-badge"><svg class="icon">
-                        <use href="#i-clock" />
-                    </svg>30 min delivery</span>
-            </div>
-            <nav class="header-nav">
-                <a href="#popular">Medicines</a>
-                <a href="#pharmacies">For Pharmacies</a>
-                <select id="area-select" class="area-select" aria-label="Select area">
-                    <option>Dhanmondi</option>
-                    <option>Gulshan</option>
-                    <option>Banani</option>
-                    <option>Uttara</option>
-                    <option>Mirpur</option>
-                </select>
-                <button class="cart-btn" id="cart-open" aria-label="Open cart">
-                    <svg class="icon icon-lg">
-                        <use href="#i-cart" />
+    <!-- ============ SPLASH (rider animation, like the app intro) ============ -->
+    <div class="splash" id="splash" aria-hidden="true">
+        <div class="splash-rider" data-rider></div>
+        <p class="splash-text">৩০ মিনিটে ওষুধ, আপনার দরজায়</p>
+    </div>
+
+    <!-- ============ NAV ============ -->
+    <nav class="nav" id="nav">
+        <div class="container nav-inner">
+            <a href="#home" class="brand"><img src="logo.png" alt="CarryKori" class="brand-logo"></a>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#how">How it works</a></li>
+                <li><a href="#shop">Shop</a></li>
+                <li><a href="#prescription">Prescription</a></li>
+                <li><a href="#track">Live tracking</a></li>
+                <li><a href="#pharmacy">For pharmacies</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+
+            <div class="nav-actions">
+                <button class="cart-btn" id="cartOpen" aria-label="Open cart">
+                    <svg viewBox="0 0 24 24" class="ico">
+                        <path
+                            d="M6 6h15l-1.6 9H8L6 6Zm0 0L5.3 3H2M9 20.5a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Zm9 0a1.2 1.2 0 1 0 0-2.4 1.2 1.2 0 0 0 0 2.4Z" />
                     </svg>
-                    <span class="cart-count" id="cart-count">0</span>
+                    <span class="cart-count" id="cartCount">0</span>
                 </button>
-            </nav>
+                <a href="#shop" class="btn btn-primary btn-sm nav-cta">Order now</a>
+                <button class="burger" id="burger" aria-label="Menu"
+                    aria-expanded="false"><span></span><span></span><span></span></button>
+            </div>
         </div>
+    </nav>
+
+    <!-- ============ HERO ============ -->
+    <header class="hero" id="home">
+        <div class="container hero-grid">
+            <div class="hero-copy reveal">
+                <span class="badge"><span class="dot"></span> 30 minute delivery · Dhaka</span>
+                <h1>Medicine at your door in <span class="hl">30 minutes</span></h1>
+                <p class="hero-bn">৩০ মিনিটে ওষুধ, আপনার দরজায়।</p>
+                <p class="lead">Order from verified pharmacies near you. A CarryKori rider picks it up and brings it
+                    straight to you — fast, safe and tracked live.</p>
+
+                <form class="search" id="searchForm" role="search">
+                    <svg viewBox="0 0 24 24" class="ico">
+                        <circle cx="11" cy="11" r="6.5" />
+                        <path d="m16 16 4.5 4.5" />
+                    </svg>
+                    <input type="search" id="searchInput" placeholder="Search medicine, e.g. Paracetamol"
+                        aria-label="Search medicine">
+                    <button type="submit" class="btn btn-dark">Search</button>
+                </form>
+
+                <ul class="hero-points">
+                    <li>✔ Nearby verified pharmacies</li>
+                    <li>✔ Live rider tracking</li>
+                    <li>✔ Upload prescription</li>
+                </ul>
+            </div>
+
+            <div class="hero-art reveal">
+                <div class="scene">
+                    <div class="city"></div>
+                    <div class="pin pin-a"><span>🏥</span><em>Pharmacy</em></div>
+                    <div class="pin pin-b"><span>🏠</span><em>You</em></div>
+                    <div class="rider-lane">
+                        <div class="rider-run" data-rider></div>
+                    </div>
+                    <div class="road"></div>
+                    <div class="eta-card">
+                        <span class="eta-label">Order #CK-1024 (demo)</span>
+                        <strong>Arriving in <b id="etaMin">30</b> min</strong>
+                        <div class="eta-bar"><i id="etaBar"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <svg class="hero-wave" viewBox="0 0 1440 90" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M0 40C240 100 480 100 720 60S1200-10 1440 40V90H0Z" />
+        </svg>
     </header>
 
     <main>
-        <!-- Hero -->
-        <section class="hero">
+        <!-- ============ QUICK FACTS ============ -->
+        <section class="facts">
+            <div class="container facts-grid">
+                <div class="fact reveal"><strong>30 min</strong><span>Delivery target</span></div>
+                <div class="fact reveal"><strong>Local</strong><span>Pharmacies as sellers</span></div>
+                <div class="fact reveal"><strong>Live</strong><span>Rider tracking</span></div>
+                <div class="fact reveal"><strong>Rx</strong><span>Prescription upload</span></div>
+            </div>
+        </section>
+
+        <!-- ============ HOW IT WORKS ============ -->
+        <section class="section" id="how">
             <div class="container">
-                <span class="hero-badge"><svg class="icon">
-                        <use href="#i-clock" />
-                    </svg><span id="hero-area-text">30 min delivery in Dhanmondi</span></span>
-                <h1>Medicine Delivered in 30 Minutes</h1>
-                <p class="hero-sub">Medicine at your door in 30 minutes, from pharmacies near you.</p>
-                <form class="search-box" id="search-form">
-                    <svg class="icon search-icon">
-                        <use href="#i-search" />
-                    </svg>
-                    <input type="text" id="search-input" placeholder="Search medicine (e.g. Napa, Seclo)"
-                        autocomplete="off">
-                    <button type="submit" class="btn-search">Search</button>
+                <div class="section-head reveal">
+                    <span class="eyebrow">How it works</span>
+                    <h2>From pharmacy to your door, in four steps</h2>
+                </div>
+                <div class="steps">
+                    <article class="step reveal"><span class="step-no">1</span>
+                        <h3>Search or upload</h3>
+                        <p>Find your medicine or upload a prescription photo.</p>
+                    </article>
+                    <article class="step reveal"><span class="step-no">2</span>
+                        <h3>Nearest pharmacy accepts</h3>
+                        <p>A verified pharmacy close to you confirms stock.</p>
+                    </article>
+                    <article class="step reveal"><span class="step-no">3</span>
+                        <h3>Rider picks up</h3>
+                        <p>A CarryKori rider collects your order right away.</p>
+                    </article>
+                    <article class="step reveal"><span class="step-no">4</span>
+                        <h3>Delivered in 30 min</h3>
+                        <p>Track live and receive it at your door.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============ SHOP ============ -->
+        <section class="section section-tint" id="shop">
+            <div class="container">
+                <div class="section-head reveal">
+                    <span class="eyebrow">Shop</span>
+                    <h2>What do you need today?</h2>
+                </div>
+
+                <div class="chips reveal" id="chips">
+                    <button class="chip is-active" data-cat="all">All</button>
+                    <button class="chip" data-cat="pain">💊 Pain relief</button>
+                    <button class="chip" data-cat="cold">🤧 Cold &amp; flu</button>
+                    <button class="chip" data-cat="vitamin">💪 Vitamins</button>
+                    <button class="chip" data-cat="baby">👶 Baby care</button>
+                    <button class="chip" data-cat="firstaid">🩹 First aid</button>
+                    <button class="chip" data-cat="care">🧴 Personal care</button>
+                </div>
+
+                <div class="grid" id="productGrid">
+                    <article class="card" data-cat="pain" data-name="Paracetamol 500mg">
+                        <div class="card-ico">💊</div>
+                        <h3>Paracetamol 500mg</h3>
+                        <p>Strip of 10 tablets</p>
+                        <div class="card-foot"><strong>৳ 15</strong><button class="add" data-add>+</button></div>
+                    </article>
+                    <article class="card" data-cat="pain" data-name="Napa Extra">
+                        <div class="card-ico">💊</div>
+                        <h3>Napa Extra</h3>
+                        <p>Strip of 10 tablets</p>
+                        <div class="card-foot"><strong>৳ 25</strong><button class="add" data-add>+</button></div>
+                    </article>
+                    <article class="card" data-cat="cold" data-name="Cough Syrup">
+                        <div class="card-ico">🧪</div>
+                        <h3>Cough Syrup</h3>
+                        <p>100 ml bottle</p>
+                        <div class="card-foot"><strong>৳ 90</strong><button class="add" data-add>+</button></div>
+                    </article>
+                    <article class="card" data-cat="cold" data-name="ORS Saline">
+                        <div class="card-ico">🥤</div>
+                        <h3>ORS Saline</h3>
+                        <p>Pack of 5 sachets</p>
+                        <div class="card-foot"><strong>৳ 30</strong><button class="add" data-add>+</button></div>
+                    </article>
+                    <article class="card" data-cat="vitamin" data-name="Vitamin C 500mg">
+                        <div class="card-ico">🍊</div>
+                        <h3>Vitamin C 500mg</h3>
+                        <p>Bottle of 30</p>
+                        <div class="card-foot"><strong>৳ 180</strong><button class="add" data-add>+</button></div>
+                    </article>
+                    <article class="card" data-cat="vitamin" data-name="Multivitamin">
+                        <div class="card-ico">💪</div>
+                        <h3>Multivitamin</h3>
+                        <p>Bottle of 30</p>
+                        <div class="card-foot"><strong>৳ 320</strong><button class="add" data-add>+</button></div>
+                    </article>
+                    <article class="card" data-cat="baby" data-name="Baby Diapers (M)">
+                        <div class="card-ico">👶</div>
+                        <h3>Baby Diapers (M)</h3>
+                        <p>Pack of 20</p>
+                        <div class="card-foot"><strong>৳ 450</strong><button class="add" data-add>+</button></div>
+                    </article>
+                    <article class="card" data-cat="firstaid" data-name="Bandage Pack">
+                        <div class="card-ico">🩹</div>
+                        <h3>Bandage Pack</h3>
+                        <p>Assorted, 20 pcs</p>
+                        <div class="card-foot"><strong>৳ 60</strong><button class="add" data-add>+</button></div>
+                    </article>
+                    <article class="card" data-cat="firstaid" data-name="Antiseptic Liquid">
+                        <div class="card-ico">🧴</div>
+                        <h3>Antiseptic Liquid</h3>
+                        <p>100 ml bottle</p>
+                        <div class="card-foot"><strong>৳ 75</strong><button class="add" data-add>+</button></div>
+                    </article>
+                    <article class="card" data-cat="care" data-name="Hand Sanitizer">
+                        <div class="card-ico">🧼</div>
+                        <h3>Hand Sanitizer</h3>
+                        <p>250 ml bottle</p>
+                        <div class="card-foot"><strong>৳ 120</strong><button class="add" data-add>+</button></div>
+                    </article>
+                    <article class="card" data-cat="care" data-name="Face Mask (Box)">
+                        <div class="card-ico">😷</div>
+                        <h3>Face Mask (Box)</h3>
+                        <p>Box of 50</p>
+                        <div class="card-foot"><strong>৳ 150</strong><button class="add" data-add>+</button></div>
+                    </article>
+                    <article class="card" data-cat="care" data-name="Digital Thermometer">
+                        <div class="card-ico">🌡️</div>
+                        <h3>Digital Thermometer</h3>
+                        <p>Fast read</p>
+                        <div class="card-foot"><strong>৳ 250</strong><button class="add" data-add>+</button></div>
+                    </article>
+                </div>
+                <p class="empty" id="emptyMsg" hidden>No medicine found. Upload a prescription and we'll find it for
+                    you.</p>
+            </div>
+        </section>
+
+        <!-- ============ PRESCRIPTION ============ -->
+        <section class="section" id="prescription">
+            <div class="container split">
+                <div class="reveal">
+                    <span class="eyebrow">Prescription</span>
+                    <h2>Got a prescription? Just snap and upload.</h2>
+                    <p class="lead">Our partner pharmacist checks it and prepares your order. Prescription-only
+                        medicines are delivered only against a valid prescription.</p>
+                    <ul class="ticks">
+                        <li>Photo or PDF accepted</li>
+                        <li>Checked by a licensed pharmacist</li>
+                        <li>Same 30-minute delivery goal</li>
+                    </ul>
+                </div>
+                <form class="panel reveal" id="rxForm">
+                    <label class="drop" for="rxFile">
+                        <svg viewBox="0 0 24 24" class="ico big">
+                            <path
+                                d="M12 16V5m0 0L8 9m4-4 4 4M5 16v2.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V16" />
+                        </svg>
+                        <strong id="rxName">Tap to upload prescription</strong>
+                        <span>JPG, PNG or PDF</span>
+                        <input type="file" id="rxFile" accept="image/*,.pdf" hidden>
+                    </label>
+                    <input type="tel" placeholder="Your phone number" required>
+                    <input type="text" placeholder="Delivery address (area, road, house)" required>
+                    <button class="btn btn-primary btn-block" type="submit">Send prescription</button>
                 </form>
             </div>
         </section>
 
-        <!-- Popular Medicines -->
-        <section class="section" id="popular">
+        <!-- ============ LIVE TRACKING ============ -->
+        <section class="section section-dark" id="track">
             <div class="container">
-                <div class="section-head">
-                    <h2>Popular Medicines</h2>
-                    <a href="#" class="see-all" id="see-all">See all →</a>
+                <div class="section-head reveal">
+                    <span class="eyebrow eyebrow-light">Live tracking</span>
+                    <h2>Watch your rider, every minute</h2>
                 </div>
-                <div class="medicine-grid" id="medicine-grid"></div>
-                <p class="no-result" id="no-result" hidden>No medicine found.</p>
-            </div>
-        </section>
-
-        <!-- Nearby Pharmacies -->
-        <section class="section section-tight" id="pharmacies">
-            <div class="container">
-                <h2 id="pharmacy-title">Nearby Pharmacies in Dhanmondi</h2>
-                <div class="pharmacy-grid">
-                    <div class="pharmacy-card">
-                        <span class="pharmacy-icon"><svg class="icon icon-lg">
-                                <use href="#i-store" />
-                            </svg></span>
-                        <div>
-                            <h3>Lazz Pharma</h3>
-                            <p><svg class="icon star">
-                                    <use href="#i-star" />
-                                </svg>4.8 · 30 min</p>
-                        </div>
+                <div class="track reveal">
+                    <div class="track-line">
+                        <div class="track-fill" id="trackFill"></div>
+                        <div class="track-rider" id="trackRider" data-rider></div>
                     </div>
-                    <div class="pharmacy-card">
-                        <span class="pharmacy-icon"><svg class="icon icon-lg">
-                                <use href="#i-store" />
-                            </svg></span>
-                        <div>
-                            <h3>Shahbag Drug House</h3>
-                            <p><svg class="icon star">
-                                    <use href="#i-star" />
-                                </svg>4.4 · 30 min</p>
-                        </div>
-                    </div>
+                    <ol class="track-steps" id="trackSteps">
+                        <li class="is-on">Order placed</li>
+                        <li>Pharmacy packing</li>
+                        <li>Rider on the way</li>
+                        <li>Delivered</li>
+                    </ol>
                 </div>
             </div>
         </section>
 
-        <!-- How it works -->
-        <section class="section section-tight how">
-            <div class="container">
-                <h2>How it works</h2>
-                <div class="steps-grid">
-                    <div class="step-card">
-                        <svg class="icon icon-lg">
-                            <use href="#i-upload" />
-                        </svg>
-                        <span class="step-label">Step 1</span>
-                        <p>Search or upload prescription</p>
-                    </div>
-                    <div class="step-card">
-                        <svg class="icon icon-lg">
-                            <use href="#i-store" />
-                        </svg>
-                        <span class="step-label">Step 2</span>
-                        <p>Nearby pharmacy confirms</p>
-                    </div>
-                    <div class="step-card">
-                        <svg class="icon icon-lg">
-                            <use href="#i-bike" />
-                        </svg>
-                        <span class="step-label">Step 3</span>
-                        <p>Delivered in 30 min</p>
-                    </div>
+        <!-- ============ FOR PHARMACIES ============ -->
+        <section class="section" id="pharmacy">
+            <div class="container split">
+                <div class="reveal">
+                    <span class="eyebrow">For pharmacies</span>
+                    <h2>Own a pharmacy? Sell on CarryKori.</h2>
+                    <p class="lead">Join our marketplace, receive nearby orders and let our riders handle delivery. More
+                        customers, no delivery headache.</p>
+                    <ul class="ticks">
+                        <li>Reach customers in your area</li>
+                        <li>Simple order dashboard</li>
+                        <li>Riders pick up from your shop</li>
+                    </ul>
                 </div>
+                <form class="panel reveal" id="pharmacyForm">
+                    <input type="text" placeholder="Pharmacy name" required>
+                    <input type="text" placeholder="Area (e.g. Dhanmondi)" required>
+                    <input type="tel" placeholder="Phone number" required>
+                    <input type="text" placeholder="Drug licence no. (for verification)">
+                    <button class="btn btn-primary btn-block" type="submit">Join as a seller</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ============ FAQ ============ -->
+        <section class="section section-tint" id="faq">
+            <div class="container narrow">
+                <div class="section-head reveal">
+                    <span class="eyebrow">FAQ</span>
+                    <h2>Questions, answered</h2>
+                </div>
+                <details class="reveal" open>
+                    <summary>Is delivery really in 30 minutes?</summary>
+                    <p>30 minutes is our target for orders from a nearby partner pharmacy. Traffic, weather and stock
+                        can affect it, and you can always see your rider live.</p>
+                </details>
+                <details class="reveal">
+                    <summary>Do I need a prescription?</summary>
+                    <p>Over-the-counter items don't need one. Prescription-only medicines need a valid prescription,
+                        which you can upload before ordering.</p>
+                </details>
+                <details class="reveal">
+                    <summary>Where do the medicines come from?</summary>
+                    <p>From licensed partner pharmacies near you. CarryKori connects you to them and handles the
+                        delivery.</p>
+                </details>
+                <details class="reveal">
+                    <summary>How much is delivery?</summary>
+                    <p>Delivery fees will be shown at checkout before you confirm your order.</p>
+                </details>
+            </div>
+        </section>
+
+        <!-- ============ CTA ============ -->
+        <section class="cta">
+            <div class="container cta-inner reveal">
+                <h2>Feeling unwell? Don't leave the house.</h2>
+                <p>Order now and let CarryKori carry it to you.</p>
+                <a href="#shop" class="btn btn-light">Order medicine</a>
             </div>
         </section>
     </main>
 
-    <!-- Footer -->
-    <footer class="site-footer">
-        <div class="container">
-            <a href="#" class="brand-logo brand-logo--light" aria-label="CarryKori">
-                <span class="brand-carry">Carry</span><span class="brand-kor">Kor</span><span class="brand-i"><span
-                        class="brand-dot"></span></span>
-            </a>
-            <p class="footer-line">Medicine at your door in 30 minutes · Dhaka</p>
-            <p class="footer-note">Prescription-only medicines require a valid prescription.</p>
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div>
+                <img src="./image/logo.jpg" alt="CarryKori" class="footer-logo">
+                <p>30 minute medicine delivery for Dhaka.</p>
+            </div>
+            <div>
+                <h4>Company</h4>
+                <a href="#how">How it works</a>
+                <a href="#pharmacy">Sell on CarryKori</a>
+                <a href="#faq">FAQ</a>
+            </div>
+            <div>
+                <h4>Contact</h4>
+                <p>hello@carrykori.com</p>
+                <p>+880 1XXX-XXXXXX</p>
+                <p>Dhaka, Bangladesh</p>
+            </div>
+        </div>
+        <div class="container footer-bottom">
+            <span>© <span id="year"></span> CarryKori. All rights reserved.</span>
+            <span>Always read the label. Consult a doctor for medical advice.</span>
         </div>
     </footer>
 
-    <!-- Cart drawer -->
+    <!-- ============ CART DRAWER ============ -->
     <div class="overlay" id="overlay"></div>
-    <aside class="drawer" id="cart-drawer" aria-label="Shopping cart">
+    <aside class="drawer" id="drawer" aria-label="Cart">
         <div class="drawer-head">
-            <h3>Your Cart</h3>
-            <button class="drawer-close" id="cart-close" aria-label="Close cart">&times;</button>
+            <h3>Your cart</h3><button id="cartClose" aria-label="Close cart">✕</button>
         </div>
-        <div class="drawer-body" id="cart-items"></div>
+        <ul class="cart-list" id="cartList"></ul>
+        <p class="cart-empty" id="cartEmpty">Your cart is empty.</p>
         <div class="drawer-foot">
-            <p class="rx-note" id="rx-note" hidden>Your cart has a prescription-only medicine. A valid prescription is
-                required.</p>
-            <div class="total-row"><span>Total</span><strong id="cart-total">৳0</strong></div>
-            <button class="btn-checkout" id="checkout-btn">Checkout</button>
+            <div class="total"><span>Total</span><strong id="cartTotal">৳ 0</strong></div>
+            <button class="btn btn-primary btn-block" id="checkout">Checkout · 30 min delivery</button>
         </div>
     </aside>
+
+    <div class="toast" id="toast" role="status"></div>
+
+    <!-- ============ RIDER SVG (original illustration, cloned by script.js) ============ -->
+    <template id="riderTpl">
+        <svg class="rider" viewBox="0 0 330 240" role="img" aria-label="CarryKori delivery rider on a scooter">
+            <ellipse class="r-shadow" cx="165" cy="224" rx="120" ry="7" />
+            <g class="r-speed">
+                <line x1="6" y1="96" x2="46" y2="96" />
+                <line x1="0" y1="124" x2="38" y2="124" />
+                <line x1="14" y1="152" x2="48" y2="152" />
+            </g>
+            <g class="r-bob">
+                <g transform="translate(0 14)">
+                    <g class="r-box">
+                        <rect x="26" y="66" width="86" height="72" rx="12" />
+                        <rect class="r-box-lid" x="26" y="66" width="86" height="18" rx="9" />
+                        <g transform="translate(69 112) rotate(-45)">
+                            <rect class="r-pill-a" x="-19" y="-8" width="19" height="16" rx="8" />
+                            <rect class="r-pill-b" x="0" y="-8" width="19" height="16" rx="8" />
+                        </g>
+                    </g>
+                    <path class="r-body" d="M78 172c0-26 20-38 44-38h72c14 0 20 8 26 24h22c10 0 14 8 10 16H92Z" />
+                    <path class="r-shield" d="M222 158c4-34 14-60 26-80l18 6c-6 20-12 46-14 74Z" />
+                    <path class="r-bar" d="M248 78l-4-14 22-5" />
+                    <circle class="r-light" cx="270" cy="92" r="7" />
+                    <rect class="r-seat" x="98" y="120" width="72" height="16" rx="8" />
+                    <path class="r-torso" d="M130 122c-6-26 4-50 26-54 20-3 32 10 32 28l4 26Z" />
+                    <path class="r-leg" d="M152 122l44 12 10 34" />
+                    <path class="r-arm" d="M172 84l42 6 26-22" />
+                    <circle class="r-head" cx="172" cy="50" r="17" />
+                    <path class="r-helmet" d="M152 50a20 20 0 0 1 40 0l2 7h-44Z" />
+                    <path class="r-visor" d="M176 46h18v9h-18Z" />
+                </g>
+            </g>
+            <g class="r-wheel">
+                <circle class="r-tire" cx="94" cy="198" r="26" />
+                <circle class="r-rim" cx="94" cy="198" r="12" />
+                <g class="r-spin">
+                    <line x1="94" y1="174" x2="94" y2="222" />
+                    <line x1="70" y1="198" x2="118" y2="198" />
+                </g>
+            </g>
+            <g class="r-wheel">
+                <circle class="r-tire" cx="248" cy="198" r="26" />
+                <circle class="r-rim" cx="248" cy="198" r="12" />
+                <g class="r-spin">
+                    <line x1="248" y1="174" x2="248" y2="222" />
+                    <line x1="224" y1="198" x2="272" y2="198" />
+                </g>
+            </g>
+        </svg>
+    </template>
 
     <script src="./app.js"></script>
 </body>
