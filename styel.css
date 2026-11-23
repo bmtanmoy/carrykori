@@ -692,66 +692,90 @@ button {
     }
 }
 
+.r-blob {
+    fill: #d6f0a8;
+    opacity: .35;
+}
+
 .r-box {
-    fill: var(--teal);
+    fill: #2f6b2a;
 }
 
-.r-box-lid {
-    fill: var(--teal-dark);
+.r-box-top {
+    fill: #3d8434;
 }
 
-.r-pill-a {
-    fill: #fff;
-}
-
-.r-pill-b {
-    fill: var(--green);
+.r-box-line {
+    stroke: #245420;
+    stroke-width: 3;
+    stroke-linecap: round;
 }
 
 .r-body {
-    fill: var(--green);
+    fill: #2f6b2a;
+}
+
+.r-swoosh {
+    fill: none;
+    stroke: #3f8a37;
+    stroke-width: 3;
+    stroke-linecap: round;
 }
 
 .r-shield {
-    fill: var(--green-dark);
+    fill: #2f6b2a;
+}
+
+.r-seat {
+    fill: #7a4f26;
 }
 
 .r-bar {
     fill: none;
-    stroke: var(--teal-dark);
+    stroke: #173d15;
     stroke-width: 6;
     stroke-linecap: round;
     stroke-linejoin: round;
 }
 
+.r-mirror {
+    fill: #3f8a37;
+    stroke: #173d15;
+    stroke-width: 2;
+}
+
 .r-light {
-    fill: #fff6c2;
-    stroke: var(--teal-dark);
+    fill: #bfe3f0;
+    stroke: #173d15;
     stroke-width: 3;
 }
 
-.r-seat {
-    fill: var(--teal-dark);
-}
-
 .r-torso {
-    fill: var(--teal);
+    fill: #2c6128;
 }
 
 .r-leg {
     fill: none;
-    stroke: var(--teal-dark);
-    stroke-width: 14;
+    stroke: #1d2326;
+    stroke-width: 15;
     stroke-linecap: round;
     stroke-linejoin: round;
 }
 
+.r-shoe {
+    fill: #111;
+}
+
 .r-arm {
     fill: none;
-    stroke: var(--teal);
+    stroke: #3a7a33;
     stroke-width: 12;
     stroke-linecap: round;
     stroke-linejoin: round;
+}
+
+.r-hand {
+    fill: #f2c9a5;
 }
 
 .r-head {
@@ -759,22 +783,23 @@ button {
 }
 
 .r-helmet {
-    fill: var(--green-dark);
-    stroke: #fff;
-    stroke-width: 2;
+    fill: #3fa535;
 }
 
-.r-visor {
-    fill: var(--teal-dark);
-    opacity: .85;
+.r-peak {
+    fill: #1f4d1c;
 }
 
 .r-tire {
-    fill: var(--teal-dark);
+    fill: #1c2326;
 }
 
 .r-rim {
-    fill: #e8f5ee;
+    fill: #cfd6d8;
+}
+
+.r-fender {
+    fill: #245420;
 }
 
 .r-spin {

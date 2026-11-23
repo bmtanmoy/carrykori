@@ -400,55 +400,66 @@
     <div class="toast" id="toast" role="status"></div>
 
     <!-- ============ RIDER SVG (original illustration, cloned by script.js) ============ -->
-    <template id="riderTpl">
-        <svg class="rider" viewBox="0 0 330 240" role="img" aria-label="CarryKori delivery rider on a scooter">
-            <ellipse class="r-shadow" cx="165" cy="224" rx="120" ry="7" />
-            <g class="r-speed">
-                <line x1="6" y1="96" x2="46" y2="96" />
-                <line x1="0" y1="124" x2="38" y2="124" />
-                <line x1="14" y1="152" x2="48" y2="152" />
+   <template id="riderTpl">
+    <svg class="rider" viewBox="0 0 330 240" role="img" aria-label="CarryKori delivery rider on a scooter">
+        <ellipse class="r-shadow" cx="165" cy="224" rx="120" ry="7" />
+        <ellipse class="r-blob" cx="160" cy="118" rx="112" ry="92" />
+        <g class="r-speed">
+            <line x1="6" y1="96" x2="46" y2="96" />
+            <line x1="0" y1="124" x2="38" y2="124" />
+            <line x1="14" y1="152" x2="48" y2="152" />
+        </g>
+        <g class="r-bob">
+            <!-- delivery box -->
+            <g class="r-box-wrap">
+                <rect class="r-box" x="20" y="78" width="84" height="62" rx="6" />
+                <path class="r-box-top" d="M20 84a6 6 0 0 1 6-6h72a6 6 0 0 1 6 6v8H20Z" />
+                <line class="r-box-line" x1="24" y1="116" x2="100" y2="116" />
             </g>
-            <g class="r-bob">
-                <g transform="translate(0 14)">
-                    <g class="r-box">
-                        <rect x="26" y="66" width="86" height="72" rx="12" />
-                        <rect class="r-box-lid" x="26" y="66" width="86" height="18" rx="9" />
-                        <g transform="translate(69 112) rotate(-45)">
-                            <rect class="r-pill-a" x="-19" y="-8" width="19" height="16" rx="8" />
-                            <rect class="r-pill-b" x="0" y="-8" width="19" height="16" rx="8" />
-                        </g>
-                    </g>
-                    <path class="r-body" d="M78 172c0-26 20-38 44-38h72c14 0 20 8 26 24h22c10 0 14 8 10 16H92Z" />
-                    <path class="r-shield" d="M222 158c4-34 14-60 26-80l18 6c-6 20-12 46-14 74Z" />
-                    <path class="r-bar" d="M248 78l-4-14 22-5" />
-                    <circle class="r-light" cx="270" cy="92" r="7" />
-                    <rect class="r-seat" x="98" y="120" width="72" height="16" rx="8" />
-                    <path class="r-torso" d="M130 122c-6-26 4-50 26-54 20-3 32 10 32 28l4 26Z" />
-                    <path class="r-leg" d="M152 122l44 12 10 34" />
-                    <path class="r-arm" d="M172 84l42 6 26-22" />
-                    <circle class="r-head" cx="172" cy="50" r="17" />
-                    <path class="r-helmet" d="M152 50a20 20 0 0 1 40 0l2 7h-44Z" />
-                    <path class="r-visor" d="M176 46h18v9h-18Z" />
-                </g>
+            <!-- scooter body -->
+            <path class="r-body" d="M58 182C54 154 76 140 104 140h46c12 0 18 12 22 26h50l4 18Z" />
+            <path class="r-swoosh" d="M72 176C82 160 104 156 128 158" />
+            <path class="r-swoosh" d="M84 180C92 168 110 166 130 168" />
+            <path class="r-shield" d="M218 184C216 150 228 112 242 86l20 6c-8 30-12 60-8 92Z" />
+            <rect class="r-seat" x="84" y="128" width="78" height="14" rx="7" />
+            <!-- rider -->
+            <path class="r-leg" d="M148 138l50 8 16 30" />
+            <ellipse class="r-shoe" cx="218" cy="178" rx="13" ry="6" />
+            <path class="r-torso" d="M112 140c-6-30 8-58 36-62 22-3 36 14 36 34l4 28Z" />
+            <path class="r-arm" d="M168 96l44 4 28-20" />
+            <circle class="r-hand" cx="242" cy="78" r="6" />
+            <circle class="r-head" cx="156" cy="58" r="16" />
+            <path class="r-helmet" d="M136 56a20 20 0 0 1 40 0l4 6h-48Z" />
+            <path class="r-peak" d="M158 56h26v5h-26Z" />
+            <!-- handlebar, mirrors, headlight -->
+            <path class="r-bar" d="M244 86l-6-16 24-8" />
+            <circle class="r-mirror" cx="236" cy="64" r="6" />
+            <circle class="r-mirror" cx="266" cy="58" r="6" />
+            <circle class="r-light" cx="262" cy="94" r="8" />
+            <ellipse class="r-light" cx="252" cy="152" rx="10" ry="7" />
+        </g>
+        <!-- wheels (same positions as before) -->
+        <g class="r-wheel">
+            <circle class="r-tire" cx="94" cy="198" r="26" />
+            <circle class="r-rim" cx="94" cy="198" r="12" />
+            <g class="r-spin">
+                <line x1="94" y1="174" x2="94" y2="222" />
+                <line x1="70" y1="198" x2="118" y2="198" />
             </g>
-            <g class="r-wheel">
-                <circle class="r-tire" cx="94" cy="198" r="26" />
-                <circle class="r-rim" cx="94" cy="198" r="12" />
-                <g class="r-spin">
-                    <line x1="94" y1="174" x2="94" y2="222" />
-                    <line x1="70" y1="198" x2="118" y2="198" />
-                </g>
+        </g>
+        <g class="r-wheel">
+            <circle class="r-tire" cx="248" cy="198" r="26" />
+            <circle class="r-rim" cx="248" cy="198" r="12" />
+            <g class="r-spin">
+                <line x1="248" y1="174" x2="248" y2="222" />
+                <line x1="224" y1="198" x2="272" y2="198" />
             </g>
-            <g class="r-wheel">
-                <circle class="r-tire" cx="248" cy="198" r="26" />
-                <circle class="r-rim" cx="248" cy="198" r="12" />
-                <g class="r-spin">
-                    <line x1="248" y1="174" x2="248" y2="222" />
-                    <line x1="224" y1="198" x2="272" y2="198" />
-                </g>
-            </g>
-        </svg>
-    </template>
+        </g>
+        <!-- fenders -->
+        <path class="r-fender" d="M62 196c0-30 64-30 64 0h-6c-2-20-52-20-52 0Z" />
+        <path class="r-fender" d="M216 196c0-30 64-30 64 0h-6c-2-20-52-20-52 0Z" />
+    </svg>
+</template>
 
     <script src="./app.js"></script>
 </body>
